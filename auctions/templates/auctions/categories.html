@@ -1,0 +1,15 @@
+{% extends "auctions/layout.html" %}
+
+{% block title %}Categories{% endblock %}
+
+{% block body %}
+    <h2>Categories</h2>
+
+    {% for cat in categories %}
+        <div class="mb-2">
+            <a href="{% url 'category' cat %}">{{ cat }}</a>
+        </div>
+    {% empty %}
+        <p>No categories yet.</p>
+    {% endfor %}
+{% endblock %}

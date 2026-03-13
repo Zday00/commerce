@@ -1,0 +1,20 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Active Listings</h2>
+
+    {% for listing in listings %}
+        <div class="card mb-3" style="max-width: 400px;">
+            {% if listing.image_url %}
+                <img src="{{ listing.image_url }}" class="card-img-top" alt="{{ listing.title }}" style="max-height: 200px; object-fit: cover;">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title"><a href="{% url 'listing' listing.id %}">{{ listing.title }}</a></h5>
+                <p class="card-text">{{ listing.description }}</p>
+                <p class="card-text"><strong>Current price: ${{ listing.current_price }}</strong></p>
+            </div>
+        </div>
+    {% empty %}
+        <p>No active listings.</p>
+    {% endfor %}
+{% endblock %}
